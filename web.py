@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template_string
 import psycopg2
 
@@ -5,7 +6,7 @@ app = Flask(__name__)
 
 # PASTE YOUR NEON URL HERE. 
 # IMPORTANT: If your URL has "&channel_binding=require" at the very end, DELETE that part!
-DB_URL = "YOUR_DB_URL_HERE"
+DB_URL = os.environ.get("DB_URL")
 HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html>
