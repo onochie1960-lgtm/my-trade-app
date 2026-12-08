@@ -68,15 +68,11 @@ def get_forex_signal(currency):
         print(f"Error fetching {currency}:", e)
         return None
 
-print("Starting Forex Signal Bot...")
-while True:
-    print(f"Checking Forex market at {datetime.now().strftime('%H:%M')}...")
-    for pair in forex_pairs:
-        signal_msg = get_forex_signal(pair)
-        if signal_msg:
-            print(f"Sending signal for {pair}")
-            send_telegram_message(signal_msg)
-            time.sleep(2) # Small delay between messages
-            
-    print("Waiting 4 hours for next check...\n")
-    time.sleep(60) # 14400 seconds = 4 hours
+print("Starting Forex Check...")
+for pair in forex_pairs:
+    signal_msg = get_forex_signal(pair)
+    if signal_msg:
+        print(f"Sending signal for {pair}")
+        send_telegram_message(signal_msg)
+        time.sleep(2) 
+print("Check complete!")
