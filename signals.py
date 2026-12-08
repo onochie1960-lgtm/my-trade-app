@@ -79,4 +79,4 @@ while True:
             time.sleep(2) # Small delay between messages
             
     print("Waiting 4 hours for next check...\n")
-    time.sleep(14400) # 14400 seconds = 4 hours
+    time.sleep(60) # 14400 seconds = 4 hours
