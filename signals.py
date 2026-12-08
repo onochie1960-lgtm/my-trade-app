@@ -1,10 +1,11 @@
+import os
 import requests
 import time
 import re
 
 # --- YOUR CREDENTIALS ---
-raw_token = "YOUR_TOKEN_HERE"
-raw_chat_id = "YOUR_CHAT_ID_HERE"
+raw_token = os.environ.get("TELEGRAM_TOKEN")
+   raw_chat_id = os.environ.get("CHAT_ID")
 
 TELEGRAM_TOKEN = re.sub(r'[^\x00-\x7F]+', '', raw_token).strip()
 CHAT_ID = re.sub(r'[^\x00-\x7F]+', '', raw_chat_id).strip()
